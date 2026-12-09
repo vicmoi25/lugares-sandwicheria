@@ -1,0 +1,26 @@
+LUGARES SANDWICHERÍA — web estática
+====================================
+
+VER LA WEB
+- Doble clic en index.html (funciona sin servidor).
+
+SUBIRLA A HOSTINGER (o cualquier hosting)
+- Sube TODO el contenido de esta carpeta a public_html (incluido el archivo oculto .htaccess).
+- La carpeta assets/photos/source/ son los originales: no hace falta subirla.
+
+CAMBIAR PRECIOS O PRODUCTOS
+- Los textos y precios que se ven están en index.html (sección "Carta").
+- Los precios que usa el pedido por WhatsApp están en lib/manifest.js.
+- Si cambias un precio, cámbialo en los dos archivos.
+
+CAMBIAR HORARIOS
+- Texto visible: index.html (secciones "Ubicación" y footer).
+- Cálculo de "Abierto ahora / Cerrado": lib/manifest.js → hours.
+
+DESPUÉS DE CADA CAMBIO EN styles.css O main.js
+- En index.html cambia ?v=20261209 por la fecha del día (ej. ?v=20261215)
+  para que los visitantes vean la versión nueva y no la guardada en caché.
+
+FOTOS
+- assets/img/ contiene las fotos ya optimizadas (WebP).
+- El logo (logo-lugares.webp) es el original de la marca, ampliado sin cambios.
