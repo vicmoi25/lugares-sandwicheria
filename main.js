@@ -320,6 +320,12 @@
     var sendEl = $("[data-cart-send]"), nameEl = $("[data-cart-name]"), noteEl = $("[data-cart-note]");
     var toast = $("[data-toast]");
     var lastFocus = null, toastTimer = null;
+    var dirEl = $("[data-cart-dir]");
+    var upsellBox = $("[data-cart-upsell]"), upsellList = $("[data-cart-upsell-list]");
+    /* Lo que más se suma sin pensarlo: papas, limonada de hierba luisa, un topping o camote */
+    var UPSELL = ["papas-junior", "limonada-hl", "topping", "camote", "papas-grande", "gaseosa"];
+    var sticky = $("[data-wa-sticky]"), pastHero = false;
+    var modeNow = function () { return (drawer.querySelector('input[name="modo"]:checked') || {}).value || "Recojo en el local"; };
 
     var cart = [];
     try { cart = JSON.parse(localStorage.getItem(KEY) || "[]").filter(function (l) { return ITEMS[l.id] && l.qty > 0; }); } catch (_) { cart = []; }
@@ -341,17 +347,45 @@
     }
 
     function waText() {
-      var mode = (drawer.querySelector('input[name="modo"]:checked') || {}).value || "Recojo en el local";
+      var mode = modeNow();
+      var delivery = /delivery/i.test(mode);
       var lines = ["Hola Lugares, quiero hacer este pedido:", ""];
       cart.forEach(function (l) {
         lines.push("• " + l.qty + "× " + lineName(l) + " — " + soles(unit(l) * l.qty));
       });
       if (cart.some(function (l) { return l.combo; })) lines.push("  (combo = " + (D.comboLabel || "papas nativas + limonada") + ")");
-      lines.push("", "Total referencial: " + soles(total()), "Modalidad: " + mode);
-      if (nameEl && nameEl.value.trim()) lines.push("Nombre: " + nameEl.value.trim());
+      lines.push("", "Total: " + soles(total()));
+      if (delivery) {
+        lines.push("Entrega: delivery");
+        lines.push("Dirección: " + (dirEl && dirEl.value.trim() ? dirEl.value.trim() : "les comparto mi ubicación por aquí"));
+      } else {
+        lines.push("Entrega: recojo en el local (Av. Ernesto Diez Canseco 347)");
+      }
+      if (nameEl && nameEl.value.trim()) lines.push("A nombre de: " + nameEl.value.trim());
       if (noteEl && noteEl.value.trim()) lines.push("Indicaciones: " + noteEl.value.trim());
-      lines.push("", "¡Gracias!");
+      lines.push("", delivery ? "¿Me confirman el costo del delivery y la hora de llegada?" : "¿En cuánto tiempo estaría listo para recoger?");
       return lines.join("\n");
+    }
+
+    function renderUpsell() {
+      if (!upsellBox || !upsellList) return;
+      var inCart = {};
+      cart.forEach(function (l) { inCart[l.id] = true; });
+      /* Si ya hay un combo, las papas junior vienen incluidas: no se ofrecen otra vez */
+      if (cart.some(function (l) { return l.combo; })) inCart["papas-junior"] = true;
+      var picks = UPSELL.filter(function (id) { return ITEMS[id] && !inCart[id]; }).slice(0, 4);
+      upsellBox.hidden = !cart.length || !picks.length;
+      upsellList.innerHTML = picks.map(function (id) {
+        var it = ITEMS[id];
+        return '<button type="button" class="upsell-chip" data-add="' + id + '"><strong>+ ' + escHTML(it.name) + "</strong><small>" + (id === "topping" ? "+" : "") + soles(it.price) + "</small></button>";
+      }).join("");
+    }
+
+    function syncChrome() {
+      var delivery = /delivery/i.test(modeNow());
+      $$("[data-only-delivery]", drawer).forEach(function (el) { el.hidden = !delivery; });
+      document.documentElement.classList.toggle("has-cart", count() > 0);
+      if (sticky) sticky.hidden = !(pastHero && count() === 0);
     }
     function updateSend() {
       if (sendEl) sendEl.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(waText());
@@ -388,6 +422,8 @@
           "</li>";
         }).join("");
       }
+      renderUpsell();
+      syncChrome();
       updateSend();
     }
 
@@ -461,9 +497,18 @@
         persist(); render();
         return;
       }
+      syncChrome();
       updateSend();
     });
     drawer.addEventListener("input", updateSend);
+
+    var heroActions = $(".hero-actions");
+    if (sticky && heroActions && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        pastHero = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+        syncChrome();
+      }).observe(heroActions);
+    }
 
     render();
   }

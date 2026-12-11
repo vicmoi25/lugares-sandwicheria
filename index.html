@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="preload" as="image" href="assets/img/hero-sanguche.webp" fetchpriority="high">
-  <link rel="stylesheet" href="styles.css?v=20261209">
+  <link rel="stylesheet" href="styles.css?v=20261211">
 
   <script type="application/ld+json">
   {
@@ -319,7 +319,7 @@
         <a class="nav-link" href="#local">El Local</a>
         <a class="nav-link" href="#ubicacion">Ubicación</a>
       </nav>
-      <a class="btn btn-primary nav-cta" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" data-wa-link>
+      <a class="btn btn-primary nav-cta" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener" data-wa-link>
         <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>
         <span class="nav-cta-label">Pedir por WhatsApp</span>
       </a>
@@ -337,7 +337,7 @@
       <a href="#ubicacion">Ubicación</a>
     </nav>
     <div class="nav-mobile-foot">
-      <a class="btn btn-cream" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener">
+      <a class="btn btn-cream" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener">
         <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp
       </a>
       <p>Av. Ernesto Diez Canseco 347 · Miraflores<br>Lun a vie desde 9:30 a.m. · Sáb desde 4 p.m.</p>
@@ -368,11 +368,10 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#carta">Ver la carta <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost btn-lg" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lugares%20Sandwicheria%2C%20Av.%20Ernesto%20Diez%20Canseco%20347%2C%20Miraflores%2C%20Lima" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cómo llegar
-          </a>
+          <a class="btn btn-primary btn-lg" href="#favoritos"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg> Armar mi pedido</a>
+          <a class="btn btn-ghost btn-lg" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Escribir por WhatsApp</a>
         </div>
+        <p class="hero-note">Desde S/ 18 · Pides aquí, lo mandas por WhatsApp y lo recoges en Av. Ernesto Diez Canseco 347, o te lo llevamos. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Lugares%20Sandwicheria%2C%20Av.%20Ernesto%20Diez%20Canseco%20347%2C%20Miraflores%2C%20Lima" target="_blank" rel="noopener">Cómo llegar</a></p>
 
         <p class="open-status" data-open-status>
           <span class="status-dot" aria-hidden="true"></span>
@@ -447,9 +446,14 @@
               <p class="fav-desc">Lomo fino salteado al momento con cebolla, tomate y ají amarillo, bañado en su propia salsa.</p>
               <div class="fav-foot">
                 <p class="price"><small>S/</small>28</p>
+                <div class="fav-buttons">
                 <button class="btn btn-add" type="button" data-add="lomo-saltado">
-                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar al pedido</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar</span>
                 </button>
+                <button class="btn btn-combo" type="button" data-add="lomo-saltado" data-combo aria-label="Agregar en combo: con papas nativas junior y limonada, S/ 37">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>En combo · S/ 37</span>
+                </button>
+                </div>
               </div>
             </div>
           </article>
@@ -465,9 +469,14 @@
               <p class="fav-desc">Chicharrón crocante por fuera y jugoso por dentro, camote frito y sarza criolla. Entre los 50 mejores desayunos del mundo para TasteAtlas.</p>
               <div class="fav-foot">
                 <p class="price"><small>S/</small>22</p>
+                <div class="fav-buttons">
                 <button class="btn btn-add" type="button" data-add="chicharron">
-                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar al pedido</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar</span>
                 </button>
+                <button class="btn btn-combo" type="button" data-add="chicharron" data-combo aria-label="Agregar en combo: con papas nativas junior y limonada, S/ 31">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>En combo · S/ 31</span>
+                </button>
+                </div>
               </div>
             </div>
           </article>
@@ -483,15 +492,20 @@
               <p class="fav-desc">Cerdo desmenuzado en hebras, lechuga, coleslaw y nuestra salsa secreta.</p>
               <div class="fav-foot">
                 <p class="price"><small>S/</small>22</p>
+                <div class="fav-buttons">
                 <button class="btn btn-add" type="button" data-add="pulled-pork">
-                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar al pedido</span>
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>Agregar</span>
                 </button>
+                <button class="btn btn-combo" type="button" data-add="pulled-pork" data-combo aria-label="Agregar en combo: con papas nativas junior y limonada, S/ 31">
+                  <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>En combo · S/ 31</span>
+                </button>
+                </div>
               </div>
             </div>
           </article>
         </div>
 
-        <p class="favs-note" data-reveal>¿Con todo? Cualquier sánguche se vuelve combo con <strong>papas nativas junior y limonada clásica</strong> por <strong>S/ 9</strong> más.</p>
+        <p class="favs-note" data-reveal><strong>En combo</strong> = tu sánguche + <strong>papas nativas junior y limonada clásica</strong> por <strong>S/ 9</strong> más. También puedes cambiarlo dentro de tu pedido.</p>
       </div>
     </section>
 
@@ -659,7 +673,7 @@
             </div>
           </div>
 
-          <p class="carta-foot">Carta referencial: los precios pueden cambiar sin aviso. Te los confirmamos al tomar tu pedido.</p>
+          <p class="carta-foot">Precios en soles. Arma tu pedido con «Agregar» y envíalo por WhatsApp: te confirmamos el total y el tiempo de espera al responder.</p>
         </div>
       </div>
     </section>
@@ -797,12 +811,12 @@
 
             <div class="visit-block">
               <h3 class="visit-label"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Pedidos</h3>
-              <p class="visit-phone"><a href="https://wa.me/51970565529" target="_blank" rel="noopener">970 565 529</a> · WhatsApp y llamadas</p>
+              <p class="visit-phone"><a href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener">970 565 529</a> · WhatsApp y llamadas</p>
             </div>
 
             <div class="visit-actions">
               <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lugares%20Sandwicheria%2C%20Av.%20Ernesto%20Diez%20Canseco%20347%2C%20Miraflores%2C%20Lima" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cómo llegar</a>
-              <a class="btn btn-ghost" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
+              <a class="btn btn-ghost" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
             </div>
 
             <ul class="socials">
@@ -831,7 +845,7 @@
           <h2 class="closing-title" id="closing-title" data-reveal>¿Se te antojó? <em>Escríbenos.</em></h2>
           <p data-reveal>Arma tu pedido aquí y mándalo por WhatsApp. Te avisamos cuando esté listo para recoger.</p>
           <div class="closing-actions" data-reveal>
-            <a class="btn btn-cream btn-lg" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" data-wa-link><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
+            <a class="btn btn-cream btn-lg" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener" data-wa-link><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Pedir por WhatsApp</a>
             <a class="btn btn-outline-cream btn-lg" href="https://www.rappi.com.pe/restaurantes/73591-lugares-sandwicheria" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-moto"/></svg> Delivery en Rappi</a>
           </div>
         </div>
@@ -854,7 +868,7 @@
       <div class="footer-col">
         <h2 class="footer-title">Pide</h2>
         <ul>
-          <li><a href="https://wa.me/51970565529" target="_blank" rel="noopener">WhatsApp 970 565 529</a></li>
+          <li><a href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener">WhatsApp 970 565 529</a></li>
           <li><a href="https://www.rappi.com.pe/restaurantes/73591-lugares-sandwicheria" target="_blank" rel="noopener">Rappi</a></li>
           <li><a href="#carta">La carta</a></li>
         </ul>
@@ -874,6 +888,9 @@
   </footer>
 
   <!-- ============ Pedido (carrito) ============ -->
+  <a class="wa-sticky" href="https://wa.me/51970565529?text=Hola%20Lugares%2C%20quiero%20hacer%20un%20pedido.%0A%E2%80%A2%20Quiero%3A%20%0A%E2%80%A2%20Recojo%20o%20delivery%3A%20%0A%E2%80%A2%20A%20nombre%20de%3A%20" target="_blank" rel="noopener" data-wa-sticky hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Pedir por WhatsApp</span><small>Recojo o delivery</small>
+  </a>
   <button class="cart-fab" type="button" data-cart-open hidden aria-controls="pedido">
     <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
     <span class="cart-fab-label">Tu pedido</span>
@@ -890,12 +907,19 @@
     <div class="cart-body">
       <p class="cart-empty" data-cart-empty>Todavía no agregas nada. Empieza por un favorito: el pulled pork no falla.</p>
       <ul class="cart-list" data-cart-list></ul>
+      <div class="cart-upsell" data-cart-upsell hidden>
+        <p class="cart-upsell-title">¿Le sumas algo? <small>Un toque y se agrega</small></p>
+        <div class="cart-upsell-list" data-cart-upsell-list></div>
+      </div>
       <div class="cart-options" data-cart-options hidden>
         <fieldset class="cart-mode">
           <legend>¿Cómo lo quieres?</legend>
           <label><input type="radio" name="modo" value="Recojo en el local" checked> Recojo en el local</label>
           <label><input type="radio" name="modo" value="Delivery"> Delivery</label>
         </fieldset>
+        <label class="cart-field" data-only-delivery hidden><span class="cf-label">Dirección y referencia <em>(opcional)</em></span>
+          <input type="text" name="direccion" autocomplete="street-address" maxlength="120" placeholder="Ej.: Calle Berlín 210, dpto. 301" data-cart-dir>
+        </label>
         <label class="cart-field"><span class="cf-label">Tu nombre <em>(opcional)</em></span>
           <input type="text" name="nombre" autocomplete="given-name" maxlength="40" data-cart-name>
         </label>
@@ -905,11 +929,11 @@
       </div>
     </div>
     <footer class="cart-foot" data-cart-foot hidden>
-      <div class="cart-total"><span>Total referencial</span><strong data-cart-total>S/ 0</strong></div>
+      <div class="cart-total"><span>Total</span><strong data-cart-total>S/ 0</strong></div>
       <a class="btn btn-primary btn-lg btn-block" href="https://wa.me/51970565529" target="_blank" rel="noopener" data-cart-send>
         <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Enviar pedido por WhatsApp
       </a>
-      <p class="cart-fine">Te confirmamos el pedido y el tiempo de espera por WhatsApp. El costo de delivery se coordina aparte.</p>
+      <p class="cart-fine">Te confirmamos el pedido y el tiempo de espera por WhatsApp antes de prepararlo. Si es delivery, el costo del envío se coordina en el mismo chat.</p>
       <button class="cart-clear" type="button" data-cart-clear>Vaciar pedido</button>
     </footer>
   </aside>
@@ -918,7 +942,7 @@
 
   <script defer src="lib/gsap.min.js?v=20261209"></script>
   <script defer src="lib/ScrollTrigger.min.js?v=20261209"></script>
-  <script defer src="lib/manifest.js?v=20261209"></script>
-  <script defer src="main.js?v=20261209"></script>
+  <script defer src="lib/manifest.js?v=20261211"></script>
+  <script defer src="main.js?v=20261211"></script>
 </body>
 </html>
